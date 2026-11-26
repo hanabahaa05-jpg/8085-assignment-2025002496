@@ -1,0 +1,29 @@
+; Name: Hana Bahaa Hussein
+; Student ID: 2025002496
+; Section: 1
+; Question: Q3 - Count Even and Odd Numbers
+
+LXI H, 2500H
+MOV C, M
+MVI D, 00H
+MVI E, 00H
+INX H
+
+LOOP: MOV A, M
+RRC
+JC ODD_NUM
+INR D
+JMP NEXT_ELEM
+
+ODD_NUM: INR E
+
+NEXT_ELEM: INX H
+DCR C
+JNZ LOOP
+
+MOV A, D
+STA 2600H
+MOV A, E
+STA 2601H
+
+HLT
